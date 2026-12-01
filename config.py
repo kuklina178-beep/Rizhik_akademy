@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Настройки бота из файла .env (см. .env.example)."""
 import os
+import re
 
 from dotenv import load_dotenv
 
@@ -8,7 +9,8 @@ load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
 
 
 def _int_list(value: str):
-    return [int(x) for x in value.replace(";", ",").split(",") if x.strip().lstrip("-").isdigit()]
+    # берём только числа: «Id: 123456», «123456, 789» — лишний текст не мешает
+    return [int(x) for x in re.findall(r"-?\d+", value)]
 
 
 BOT_TOKEN = os.getenv("BOT_TOKEN", "")
