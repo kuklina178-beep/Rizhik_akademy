@@ -1,0 +1,6 @@
+.env
+access_private.pem
+users.json
+payments.json
+logs/
+__pycache__/

@@ -1,0 +1,39 @@
+# -*- coding: utf-8 -*-
+"""Настройки бота из файла .env (см. .env.example)."""
+import os
+
+from dotenv import load_dotenv
+
+load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
+
+
+def _int_list(value: str):
+    return [int(x) for x in value.replace(";", ",").split(",") if x.strip().lstrip("-").isdigit()]
+
+
+BOT_TOKEN = os.getenv("BOT_TOKEN", "")
+# на BotHost переживает перезапуски только папка DATA_DIR
+DATA_DIR = os.getenv("DATA_DIR") or os.path.dirname(os.path.abspath(__file__))
+os.makedirs(DATA_DIR, exist_ok=True)
+MINIAPP_URL = os.getenv("MINIAPP_URL", "").strip()
+PRICE_RUB = int(os.getenv("PRICE_RUB", "990"))
+SUPPORT_USERNAME = os.getenv("SUPPORT_USERNAME", "").lstrip("@")
+ADMIN_NOTIFY_IDS = _int_list(os.getenv("ADMIN_NOTIFY_IDS", ""))
+
+# "platega" или "yookassa" (оплата через счёт Telegram)
+PAYMENT_PROVIDER = os.getenv("PAYMENT_PROVIDER", "platega").lower()
+YOOKASSA_PROVIDER_TOKEN = os.getenv("YOOKASSA_PROVIDER_TOKEN", "")
+YOOKASSA_TAX_SYSTEM = os.getenv("YOOKASSA_TAX_SYSTEM", "")
+
+PLATEGA_MERCHANT_ID = os.getenv("PLATEGA_MERCHANT_ID", "")
+PLATEGA_SECRET = os.getenv("PLATEGA_SECRET", "")
+# способ оплаты Platega: 2 — СБП, 11 — карта (уточните в кабинете)
+PLATEGA_PAYMENT_METHOD = int(os.getenv("PLATEGA_PAYMENT_METHOD", "2"))
+
+# закрытый ключ подписи доступа (PEM-файл рядом с ботом); см. gen_keys.py
+ACCESS_KEY_FILE = os.getenv("ACCESS_KEY_FILE", os.path.join(os.path.dirname(__file__), "access_private.pem"))
+# или сам ключ целиком в переменной (переводы строк можно писать как \n)
+ACCESS_PRIVATE_KEY = os.getenv("ACCESS_PRIVATE_KEY", "")
+
+if not BOT_TOKEN:
+    raise SystemExit("BOT_TOKEN пуст: заполните .env (см. .env.example)")
