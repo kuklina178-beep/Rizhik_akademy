@@ -15,7 +15,8 @@ BOT_TOKEN = os.getenv("BOT_TOKEN", "")
 # на BotHost переживает перезапуски только папка DATA_DIR
 DATA_DIR = os.getenv("DATA_DIR") or os.path.dirname(os.path.abspath(__file__))
 os.makedirs(DATA_DIR, exist_ok=True)
-MINIAPP_URL = os.getenv("MINIAPP_URL", "").strip()
+# если переменная не задана — адрес игры на GitHub Pages
+MINIAPP_URL = (os.getenv("MINIAPP_URL") or "https://kuklina178-beep.github.io/ryzhik-academy/").strip().strip("'\"")
 PRICE_RUB = int(os.getenv("PRICE_RUB", "990"))
 SUPPORT_USERNAME = os.getenv("SUPPORT_USERNAME", "").lstrip("@")
 ADMIN_NOTIFY_IDS = _int_list(os.getenv("ADMIN_NOTIFY_IDS", ""))
