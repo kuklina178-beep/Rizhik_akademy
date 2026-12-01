@@ -1,4 +1,5 @@
 aiogram>=3.13
 aiohttp
+httpx
 cryptography
 python-dotenv

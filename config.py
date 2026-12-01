@@ -28,8 +28,9 @@ PAYMENT_PROVIDER = os.getenv("PAYMENT_PROVIDER", "platega").lower()
 YOOKASSA_PROVIDER_TOKEN = os.getenv("YOOKASSA_PROVIDER_TOKEN", "")
 YOOKASSA_TAX_SYSTEM = os.getenv("YOOKASSA_TAX_SYSTEM", "")
 
-PLATEGA_MERCHANT_ID = os.getenv("PLATEGA_MERCHANT_ID", "")
-PLATEGA_SECRET = os.getenv("PLATEGA_SECRET", "")
+PLATEGA_MERCHANT_ID = os.getenv("PLATEGA_MERCHANT_ID", "").strip()
+PLATEGA_SECRET = os.getenv("PLATEGA_SECRET", "").strip()
+PLATEGA_BASE_URL = os.getenv("PLATEGA_BASE_URL", "https://app.platega.io").rstrip("/")
 # способ оплаты Platega: 2 — СБП, 11 — карта (уточните в кабинете)
 PLATEGA_PAYMENT_METHOD = int(os.getenv("PLATEGA_PAYMENT_METHOD", "2"))
 
