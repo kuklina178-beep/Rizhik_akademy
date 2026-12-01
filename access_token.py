@@ -21,12 +21,27 @@ def _b64(data: bytes) -> str:
     return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
 
 
+def _clean_pem(raw: str) -> bytes:
+    """Терпимо к типичным ошибкам вставки: кавычки, «ИМЯ=» в начале, \\n вместо
+    переводов строк, потерянные переводы строк."""
+    raw = raw.strip().strip("'\"")
+    if "=" in raw.split("-----", 1)[0]:
+        raw = raw[raw.index("-----"):]
+    raw = raw.replace("\\n", "\n").replace("\r", "")
+    if "-----BEGIN" in raw and "\n" not in raw.strip():
+        body = raw.replace("-----BEGIN PRIVATE KEY-----", "").replace("-----END PRIVATE KEY-----", "").replace(" ", "")
+        raw = "-----BEGIN PRIVATE KEY-----\n" + "\n".join(body[i:i + 64] for i in range(0, len(body), 64)) + "\n-----END PRIVATE KEY-----\n"
+    return raw.strip().encode() + b"\n"
+
+
 def _private_key():
     global _key
     if _key is None:
         if ACCESS_PRIVATE_KEY:
-            pem = ACCESS_PRIVATE_KEY.replace("\\n", "\n").encode()
+            pem = _clean_pem(ACCESS_PRIVATE_KEY)
         else:
+            if not os.path.exists(ACCESS_KEY_FILE):
+                raise RuntimeError("ключ доступа не задан: нет переменной ACCESS_PRIVATE_KEY и файла access_private.pem")
             with open(ACCESS_KEY_FILE, "rb") as f:
                 pem = f.read()
         _key = serialization.load_pem_private_key(pem, password=None)

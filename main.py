@@ -594,6 +594,9 @@ async def main():
     # фоновая проверка платежей Platega (ничего не делает, пока ключей нет)
     payments_task = asyncio.create_task(billing.poll_loop(bot, deliver_access))  # noqa: F841
     logging.info("Оплата: %s", "Platega" if PAYMENT_PROVIDER == "platega" else "Telegram/ЮKassa")
+    import access_token
+    logging.info("Ключ подписи доступа: %s", "OK" if access_token.make_token(0, "full") else "НЕ РАБОТАЕТ (см. ошибку выше)")
+    logging.info("Адрес игры: %s", MINIAPP_URL or "НЕ ЗАДАН")
     # Если при старте Telegram не ответил (первый запрос get_me подвис), не
     # падаем на весь процесс — пробуем ещё раз через пару секунд. Раньше
     # исключение убивало бота, и systemd поднимал его только через ~минуту.
