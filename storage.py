@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 DEMO_SECTIONS_HOURS = 24
 
 _LOCK = threading.Lock()
-from config import DATA_DIR
+from config import DATA_DIR, FREE_ACCESS_IDS
 
 _PATH = os.path.join(DATA_DIR, "users.json")
 
@@ -76,6 +76,8 @@ def start_demo(user_id):
 
 
 def has_paid(user_id) -> bool:
+    if int(user_id) in FREE_ACCESS_IDS:      # владелец и приглашённые: полный доступ без оплаты
+        return True
     return bool(_get(user_id, "paid_at"))
 
 

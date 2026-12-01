@@ -20,6 +20,8 @@ MINIAPP_URL = (os.getenv("MINIAPP_URL") or "https://kuklina178-beep.github.io/ry
 PRICE_RUB = int(os.getenv("PRICE_RUB", "990"))
 SUPPORT_USERNAME = os.getenv("SUPPORT_USERNAME", "").lstrip("@")
 ADMIN_NOTIFY_IDS = _int_list(os.getenv("ADMIN_NOTIFY_IDS", ""))
+# кому игра открыта полностью и бесплатно: владелец (ADMIN_NOTIFY_IDS) и все из FREE_ACCESS_IDS
+FREE_ACCESS_IDS = set(ADMIN_NOTIFY_IDS) | set(_int_list(os.getenv("FREE_ACCESS_IDS", "")))
 
 # "platega" или "yookassa" (оплата через счёт Telegram)
 PAYMENT_PROVIDER = os.getenv("PAYMENT_PROVIDER", "platega").lower()
